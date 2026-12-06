@@ -1,0 +1,27 @@
+services:
+  energytool-consultant:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mts-energytool-consultant
+    ports:
+      - "8080:8080"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - DATA_DIR=/app/data
+      - LLM_BASE_URL=${LLM_BASE_URL:-}
+      - LLM_API_KEY=${LLM_API_KEY:-}
+      - LLM_MODEL=${LLM_MODEL:-qwen/qwen3.8-27b}
+      - EMB_MODEL=${EMB_MODEL:-baai/bge-m3}
+      - RERANKER_MODEL=${RERANKER_MODEL:-qwen/qwen3-reranker-8b}
+      - TOP_K=${TOP_K:-14}
+      - RERANKER_TOP_N=${RERANKER_TOP_N:-6}
+      - MAX_TOKENS=${MAX_TOKENS:-1024}
+      - TEMPERATURE=${TEMPERATURE:-0.0}
+      - MAX_WORKERS=${MAX_WORKERS:-4}
+      - CRM_WEBHOOK_URL=${CRM_WEBHOOK_URL:-}
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
